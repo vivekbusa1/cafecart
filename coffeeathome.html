@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated Product Cards</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: rgb(202, 163, 138);
+      background-image: url("./images/h.webp");
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    /* Logo Styling */
+    .logo {
+      height: 50px;
+      width: auto;
+    }
+
+    .nav-item {
+      margin-right: 15px;
+      /* Adds space between each nav item */
+    }
+
+    .nav-item:last-child {
+      margin-right: 0;
+      /* Prevent extra space after the last nav item */
+    }
+
+
+    /* Navbar Customization */
+    .navbar {
+      background-color: white;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      /* Shadow effect */
+
+    }
+
+    .search-container {
+      position: relative;
+      width: 250px;
+    }
+
+    /* Search bar styling */
+    .search-bar {
+      width: 100%;
+      padding: 8px 35px;
+      /* Leave space for the icon */
+      font-size: 10px;
+      border-radius: 4px;
+      border: 1px solid #ced4da;
+    }
+
+
+
+    /* Search icon inside the input */
+    .search-container i {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: #aaa;
+    }
+
+    .search-bar:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+
+    .form-control {
+      font-size: 10px;
+      color: #aaa;
+      padding-left: 30px;
+    }
+
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .logo {
+        height: 50px;
+        width: 55px;
+      }
+
+      .search-container {
+        width: 180px;
+      }
+
+      .navbar-nav {
+        text-align: center;
+      }
+
+      .search-container {
+        margin-top: 10px;
+      }
+    }
+
+    /* General Reset */
+
+    /* Product Card */
+    .card {
+      border: 1px solid #e0e0e0;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      height: 380px;
+      width: 250px;
+    }
+
+    .product-img-container {
+      overflow: hidden;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      position: relative;
+    }
+
+    .card-img-top {
+      width: 250px;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .product-card:hover .card-img-top {
+      transform: scale(1.15);
+    }
+
+    .card-body {
+      padding: 15px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+      transition: color 0.3s ease;
+    }
+
+    .card-details {
+      font-size: 0.85rem;
+      color: #6c757d;
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: #6c757d;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .price {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .btn-outline-secondary {
+      border-radius: 20px;
+      padding: 5px 15px;
+      font-size: 0.85rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-secondary:hover {
+      background-color: #00754a;
+      color: white;
+      border-color: #00754a;
+    }
+
+    /* Hover Effects */
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .product-card:hover .card-title {
+      color: #00754a;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .card-img-top {
+        height: 120px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .price {
+        font-size: 0.9rem;
+      }
+
+      .btn-outline-secondary {
+        font-size: 0.8rem;
+        padding: 5px 10px;
+      }
+    }
+
+    .footer {
+    background: url('./images/footer.jpg') no-repeat center center/cover;
+    color: #ffffff;
+    position:relative;
+    z-index: 1;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Add a dark overlay for text readability */
+    z-index: -1;
+}
+
+.footer h3 span {
+    color: #ffc107;
+}
+
+.footer .social-icons a {
+    font-size: 1.5rem;
+}
+
+.footer ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer ul li i {
+    margin-right: 8px;
+    color: #ffc107;
+}
+
+.footer a {
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+    color: #ffc107;
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+      <a class="navbar-brand" href="#"><img src="./images/cafecart1logo.png" alt="logo" class="logo"></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ml-auto menu">
+          <li class="nav-item">
+            <a class="nav-link" href="./extraa.html">Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="menuDropdown" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
+              Menu
+            </a>
+            <div class="dropdown-menu" aria-labelledby="menuDropdown">
+              <a class="dropdown-item" href="beverages.html">Beverages</a>
+              <a class="dropdown-item" href="pastries.html">Pastries</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="services.html">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contactus.html">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#" style="padding-right: 10px;"><i class="fa-solid fa-cart-shopping"></i></a>
+          </li>
+        </ul>
+        <!-- Search Form (aligned in navbar) -->
+        <div class="search-container ml-3">
+          <i class="fa fa-search ml-0"></i> <!-- Search icon -->
+          <input class="search-bar" type="text" placeholder="Looking for something specific?">
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-5">
+    <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card product-card">
+                <div class="product-img-container">
+                    <img src="./images/Christmas Coffee blend.webp" class="card-img-top" alt="Java Chip Frappuccino">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">VIA Christmas Blend</h5>
+                    <p class="card-text" style="margin-bottom:50px ;">CafeCart Premium Instant Coffee: VIA Christmas Blend.This s...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price">₹ 1000.00
+
+                        </span>
+                        <button class="btn btn-outline-secondary btn-sm add-item-btn">Add Item</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card product-card">
+                <div class="product-img-container">
+                    <img src="./images/christmas blend2.jpg" class="card-img-top" alt="Caffe Americano">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">
+                        250G Christmas Blend
+                        </h5>
+                    <p class="card-text" style="margin-bottom:50px ;">This seasonal favourite is back with aged Sumatran coffees l...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price">₹ 2000.00</span>
+                        <button class="btn btn-outline-secondary btn-sm add-item-btn">Add Item</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card product-card">
+                <div class="product-img-container">
+                    <img src="./images/diwali blend.webp" class="card-img-top" alt="Caffe Americano">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Diwali Blend</h5>
+                    <p class="card-text" style="margin-bottom:50px ;">Celebrate this Diwali in the best way we know how – with cof...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price">₹ 1100.00
+                        </span>
+                        <button class="btn btn-outline-secondary btn-sm add-item-btn">Add Item</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card product-card">
+                <div class="product-img-container">
+                    <img src="./images/diwali blend 1.jpeg" class="card-img-top" alt="Caffe Americano">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">250G Voyage Blend</h5>
+                    <p class="card-text" style="margin-bottom:50px ;">Medium roast coffee from Brazil, Sumatra, and Zambia with no...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price">₹ 1700.00</span>
+                        <button class="btn btn-outline-secondary btn-sm add-item-btn">Add Item</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4 col-lg-3">
+            <div class="card product-card">
+                <div class="product-img-container">
+                    <img src="./images/blend.jpg" class="card-img-top" alt="Caffe Americano">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">250G Diwali Blend</h5>
+                    <p class="card-text" style="margin-bottom:50px ;">CafeCart is celebrating Diwali the best way we know how - H...</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price">₹ 1100.00</span>
+                        <button class="btn btn-outline-secondary btn-sm add-item-btn">Add Item</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+</div>
+  <!-- Notification -->
+  <div id="notification" class="alert alert-success" role="alert" style="display:none; position: fixed; bottom: 20px; right: 20px; z-index: 999;">
+    Item added successfully!
+  </div>
+<script>
+  // Show notification when "Add Item" is clicked
+  document.querySelectorAll('.add-item-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      // Show notification
+      const notification = document.getElementById('notification');
+      notification.style.display = 'block';
+      
+      // Hide the notification after 3 seconds
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 3000);
+    });
+  });
+</script>
+        <footer class="footer bg-dark text-light py-5">
+
+          <div class="container">
+              <div class="row">
+                  <!-- Brand and Description -->
+                  <div class="col-md-4">
+                      <h3 class="text-uppercase">Just <span class="text-warning">Coffee</span></h3>
+                      <p>Justcoffee is an Elementor template kit for Coffee websites. It's very easy to use and powered by the Elementor page builder.</p>
+                      
+                          <div class="social-icons">
+                              <a href="https://www.facebook.com/YourPageName" target="_blank" class="text-light me-3">
+                                  <i class="fab fa-facebook"></i>
+                              </a>
+                              <a href="https://twitter.com/YourUsername" target="_blank" class="text-light me-3">
+                                  <i class="fab fa-twitter"></i>
+                              </a>
+                              <a href="https://www.instagram.com/YourUsername" target="_blank" class="text-light">
+                                  <i class="fab fa-instagram"></i>
+                              </a>
+            
+                      </div>
+                  </div>
+      
+                  <!-- Contact Info -->
+                  <div class="col-md-4">
+                      <h5>Contact Info</h5>
+                      <ul class="list-unstyled">
+                          <li><i class="fas fa-heart"></i> Justshop Store</li>
+                          <li><i class="fas fa-phone"></i> (555)-456-7890</li>
+                          <li><i class="fas fa-envelope"></i> e-mail@example.com</li>
+                          <li><i class="fas fa-map-marker-alt"></i> 011, 4th Street, City, Country</li>
+                      </ul>
+                  </div>
+      
+                  <!-- Links -->
+                  <div class="col-md-2">
+                      <h5>Links</h5>
+                      <ul class="list-unstyled">
+                          <li><a href="extraa.html" class="text-light">Home</a></li>
+                          <li><a href="about.html" class="text-light">About</a></li>
+                          <li><a href="services.html" class="text-light">Our Services</a></li>
+                          <li><a href="contactus.html" class="text-light">Contact</a></li>
+                      </ul>
+                  </div>
+      
+                  <!-- Opening Hours -->
+                  <div class="col-md-2">
+                      <h5>Opening Hours</h5>
+                      <ul class="list-unstyled">
+                          <li>Monday - Friday: 8AM - 8PM</li>
+                          <li>Saturday: 9AM - 4PM</li>
+                          <li>Sunday: Closed</li>
+                      </ul>
+                  </div>
+              </div>
+              <div class="text-center mt-4">
+                  <p class="mb-0">JustShoppe WordPress Theme © 2019. All Rights Reserved.</p>
+                  <p>Developed by Bolvo.com</p>
+              </div>
+          </div>
+      </footer> <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+      <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Add Bootstrap's JavaScript for functionality -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Breadcrumb Styling */
+.breadcrumb {
+    font-size: 0.875rem;
+    background-color: transparent;
+    margin-bottom: 0;
+}
+
+.breadcrumb-item a {
+    color: #00754a;
+    text-decoration: none;
+}
+
+.breadcrumb-item.active {
+    color: #6c757d;
+}
+
+/* Header Section */
+.header-container {
+    background-color: #2c3e3f !important; /* Custom dark green */
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.hover-item {
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.hover-item:hover {
+    transform: scale(1.05);
+    color: #00754a;
+}
+
+.transition-btn {
+    border-radius: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background-color: white;
+    color: #2c3e3f;
+}
+
+.btn-light {
+    border: 1px solid white;
+    color: #2c3e3f;
+}
+
+.btn-light:hover {
+    background-color: #2c3e3f;
+    color: white;
+}
+
+/* Menu Bar */
+.menu-bar {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.nav-pills .nav-link {
+    color: #6c757d;
+    font-weight: 500;
+    border-radius: 0;
+    padding: 10px 15px;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.nav-pills .nav-link.active {
+    color: #00754a;
+    border-bottom: 3px solid #00754a;
+}
+
+.nav-pills .nav-link:hover {
+    color: #00754a;
+    border-bottom: 3px solid #00754a;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .hover-item span {
+        font-size: 0.9rem;
+    }
+
+    .btn-outline-light,
+    .btn-light {
+        font-size: 0.85rem;
+        padding: 5px 10px;
+    }
+
+    .nav-pills .nav-link {
+        font-size: 0.85rem;
+    }
+}

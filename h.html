@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barista Recommends</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background-color: #f9f9f9;
+        }
+        .recommend-section {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        .recommend-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            height: 170px;
+            width: 400px;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #fff;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .recommend-card img {
+            width: 190px;
+            height: 190px;
+            object-fit: contain;
+            margin-right: 15px;
+        }
+        .recommend-card h5 {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .recommend-card p {
+            font-size: 0.9rem;
+            color: gray;
+            margin-bottom: 10px;
+        }
+        .recommend-card .price {
+            font-weight: bold;
+            color: #000;
+            margin-top: 10px;
+        }
+        .carousel-control-prev, .carousel-control-next {
+            background-color: #fff;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            width: 40px;
+            height: 40px;
+        }
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            font-size: 20px;
+            color: #333;
+        }
+        .app-badge {
+    width: 160px; /* Adjust size as needed */
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.app-icons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container my-5">
+        <div class="recommend-section">
+            <h3 class="mb-4">Barista Recommends</h3>
+            <div id="recommendCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="row">
+                            <!-- Card 1 -->
+                            <div class="col-md-4">
+                                <div class="recommend-card">
+                                    <img src="./images/cuppucino2.jpeg" alt="Cappuccino">
+                                    <div>
+                                        <h5>Cappuccino</h5>
+                                        <p>SHORT (237 ml, 120 kcal)</p>
+                                        <div class="price">₹283.50</div>
+                                        <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="col-md-4">
+                                <div class="recommend-card">
+                                    <img src="./images/signature hot.webp" alt="Signature Hot Chocolate">
+                                    <div>
+                                        <h5>Signature Hot Chocolate</h5>
+                                        <p>SHORT (284 kcal)</p>
+                                        <div class="price">₹309.75</div>
+                                        <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 3 -->
+                            <div class="col-md-4">
+                                <div class="recommend-card">
+                                    <img src="./images/vanilla.webp" alt="Vanilla Milkshake">
+                                    <div>
+                                        <h5>Vanilla Milkshake</h5>
+                                        <p>TALL (531 kcal)</p>
+                                        <div class="price">₹378.00</div>
+                                        <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <!-- Card 4 -->
+                            <div class="col-md-4">
+                                <div class="recommend-card">
+                                    <img src="./images/cold brew.webp" alt="Espresso">
+                                    <div>
+                                        <h5>Espresso</h5>
+                                        <p>SINGLE (80 ml, 50 kcal)</p>
+                                        <div class="price">₹150.00</div>
+                                        <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 5 -->
+                            <div class="col-md-4">
+                                <div class="recommend-card">
+                                    <img src="./images/l1.jpeg" alt="Latte">
+                                    <div>
+                                        <h5>Latte</h5>
+                                        <p>SHORT (150 kcal)</p>
+                                        <div class="price">₹299.00</div>
+                                        <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 6 -->
+                            <div class="col-md-4">
+                                <div class="recommend-card">
+                                    <img src="./images/mocha.webp" alt="Mocha">
+                                    <div>
+                                        <h5>Mocha</h5>
+                                        <p>SHORT (300 kcal)</p>
+                                        <div class="price">₹350.00</div>
+                                        <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carousel controls with arrows -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#recommendCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true">
+                        <i class="fas fa-arrow-left"></i> <!-- Left Arrow Icon -->
+                    </span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#recommendCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true">
+                        <i class="fas fa-arrow-right"></i> <!-- Right Arrow Icon -->
+                    </span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript for Auto-slide -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.getElementById('recommendCarousel');
+            const interval = 6000; // Set auto-slide interval to 5 seconds
+
+            // Auto-slide functionality
+            setInterval(() => {
+                const nextSlide = new bootstrap.Carousel(carousel);
+                nextSlide.next();
+            }, interval);
+        });
+    </script>
+</body>
+</html>

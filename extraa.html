@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CafeCart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="extraa.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Universal Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .nav-item {
+            margin-right: 15px;
+            /* Adds space between each nav item */
+        }
+
+        .nav-item:last-child {
+            margin-right: 0;
+            /* Prevent extra space after the last nav item */
+        }
+
+        /* Logo styling */
+        .logo {
+            height: 60px;
+            width: 65px;
+            padding-top: 10px;
+            padding-left: 10px;
+        }
+
+        /* Navbar custom styling */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            /* Adding some shadow for effect */
+        }
+
+        /* Search bar container for icon inside the search bar */
+        .search-container {
+            position: relative;
+            width: 250px;
+        }
+
+        /* Search bar styling */
+        .search-bar {
+            width: 100%;
+            padding: 8px 35px;
+            /* Leave space for the icon */
+            font-size: 10px;
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        /* Search icon inside the input */
+        .search-container i {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .logo {
+                height: 50px;
+                width: 55px;
+            }
+
+            .search-container {
+                width: 180px;
+            }
+        }
+
+        /* Modal Background */
+        /* Modal Background */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        /* When modal is visible */
+        .modal.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Modal Content */
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80%;
+            overflow-y: auto;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(-50px);
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        /* Slide-up Animation */
+        @keyframes slideInUp {
+            0% {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Close Button */
+        .close {
+            color: #aaa;
+            font-size: 36px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            cursor: pointer;
+        }
+
+        /* Show more button styles */
+        button {
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            outline: none;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        /* Button Focus Styles */
+        button:focus {
+            box-shadow: 0 0 5px #0056b3;
+        }
+
+        /* Modal Header */
+        .modal-content h2 {
+            font-size: 28px;
+            color: #333;
+        }
+
+        /* Modal Body */
+        .modal-content p {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        /* Modal List */
+        .modal-content ul {
+            font-size: 16px;
+            list-style-type: square;
+            padding-left: 20px;
+        }
+
+        .modal-content ul li {
+            margin-bottom: 10px;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            color: #0056b3;
+        }
+
+        .spinner {
+            border: 4px solid transparent;
+            border-top: 4px solid #0056b3;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        /* Testimonials Section */
+    .testimonials-section {
+        background: linear-gradient(to top, rgb(116, 80, 60), rgb(234, 190, 154));
+      color: white;
+      padding: 60px 0;
+      margin-bottom: 10px;
+    }
+
+    .testimonials-section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .testimonials-section .testimonial {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .testimonials-section .testimonial img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+    .quiz-banner {
+      background-color: #f8d7da;
+      color: #721c24;
+      padding: 15px;
+      text-align: center;
+      margin: 20px 0;
+      display: none; /* Hidden by default */
+    }
+    .quiz-banner button {
+      margin-top: 10px;
+    }
+    .recipes-section {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffe4c4, #f8f9fa);
+        }
+
+        .recipes-section h2 {
+            font-size: 2.8rem;
+            color: #6b4f4f;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-in-out;
+        }
+
+        .recipe-card {
+            max-width: 700px;
+            margin: 0 auto;
+            border: none;
+            border-radius: 15px;
+            background-color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 1s ease-in-out forwards;
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: auto;
+        }
+
+        .recipe-card-content {
+            padding: 20px;
+        }
+
+        .recipe-card h3 {
+            font-size: 2rem;
+            color: #6b4f4f;
+            margin-bottom: 10px;
+        }
+
+        .recipe-card p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .recipe-card ul {
+            text-align: left;
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .recipe-card ul li {
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        .recipe-btn {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 20px;
+            font-size: 1rem;
+            color: white;
+            background: #6b4f4f;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .recipe-btn:hover {
+            background: #4e3838;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .video-container {
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .description {
+            padding: 20px;
+            background: #fff;
+            margin-top: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img src="./images/cafecart1logo.png" alt="logo" class="logo"></a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto menu">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#Home">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="menuDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Menu
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="menuDropdown">
+                            <a class="dropdown-item" href="beverages.html">Beverages</a>
+                            <a class="dropdown-item" href="pastries.html">Pastries</a>                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contactus.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fa-solid fa-cart-shopping"></i></a>
+                    </li>
+                </ul>
+                <!-- Search Form (aligned in navbar) -->
+                <div class="search-container ml-3">
+                    <i class="fa fa-search ml-3"></i> <!-- Search icon -->
+                    <input class="search-bar" type="text" placeholder="Looking for something specific?">
+                </div>
+            </div>
+        </div>
+    </nav>
+ 
+      
+      
+    <div class="cafe">
+        <p>Cafecart</p>
+        <button type="button" class="btn btn-outline-light abc" onclick="showPopup()">Know more</button>
+    </div>
+
+    <!-- The Modal -->
+    <div id="popupModal" class="modal" aria-hidden="true">
+        <!-- Modal content -->
+        <div class="modal-content" role="dialog" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+            <span class="close" onclick="closePopup()" role="button" aria-label="Close">&times;</span>
+            <h2 id="modalTitle">Cafecart Details</h2>
+            <p id="modalDescription">Welcome to Cafecart! We offer a variety of coffee blends, each with its unique
+                flavor and aroma. Whether you prefer a bold espresso or a smooth cappuccino, we have something for every
+                coffee lover.</p>
+
+            <button class="btn btn-secondary" id="moreInfoBtn" onclick="toggleMoreInfo()">Show More</button>
+
+            <div id="extraInfo" style="display:none;">
+                <div class="loading-spinner" id="loadingSpinner" style="display:none;">
+                    <div class="spinner"></div> Loading more information...
+                </div>
+                <p>Enjoy our cozy ambiance with free Wi-Fi, perfect for remote work or relaxing with friends. Our menu
+                    also features delicious pastries, sandwiches, and more. We host live music every weekend, creating a
+                    vibrant atmosphere for you to unwind.</p>
+                <ul>
+                    <li>Wide variety of coffee beans sourced from around the world</li>
+                    <li>Expertly crafted drinks by skilled baristas</li>
+                    <li>Cozy and inviting environment</li>
+                    <li>Exclusive loyalty rewards</li>
+                </ul>
+            </div>
+
+            <p>Come visit us at any of our locations, or order online for quick delivery. We look forward to serving
+                you!</p>
+        </div>
+    </div>
+
+
+    <script>
+        // Function to show the popup with animation
+        function showPopup() {
+            var modal = document.getElementById("popupModal");
+            modal.classList.add("show");  // Add 'show' class to display and animate
+            document.getElementById("popupModal").setAttribute("aria-hidden", "false");
+            document.getElementById("modalTitle").focus();  // Focus on the modal title for accessibility
+        }
+
+        // Function to close the popup
+        function closePopup() {
+            var modal = document.getElementById("popupModal");
+            modal.classList.remove("show");  // Remove 'show' class to hide the modal
+            document.getElementById("popupModal").setAttribute("aria-hidden", "true");
+        }
+
+        // Function to toggle extra information visibility with loading effect
+        function toggleMoreInfo() {
+            var moreInfo = document.getElementById("extraInfo");
+            var moreInfoBtn = document.getElementById("moreInfoBtn");
+            var loadingSpinner = document.getElementById("loadingSpinner");
+
+            if (moreInfo.style.display === "none") {
+                loadingSpinner.style.display = "block"; // Show the spinner
+                setTimeout(function () {  // Simulate loading delay
+                    moreInfo.style.display = "block";
+                    moreInfoBtn.innerHTML = "Show Less";
+                    loadingSpinner.style.display = "none";  // Hide the spinner after content loads
+                }, 1500);  // Simulate 1.5s delay for loading
+            } else {
+                moreInfo.style.display = "none";
+                moreInfoBtn.innerHTML = "Show More";
+            }
+        }
+
+        // Close the modal if the user clicks outside of it
+        window.onclick = function (event) {
+            var modal = document.getElementById("popupModal");
+            if (event.target === modal) {
+                closePopup();  // Close modal if background is clicked
+            }
+        }
+
+        // Close the modal using ESC key
+        window.addEventListener('keydown', function (event) {
+            if (event.key === "Escape") {
+                closePopup();  // Close modal if ESC is pressed
+            }
+        });
+
+    </script>
+
+
+    <div class="container text-center my-5">
+        <h2>Handcrafted Curations</h2>
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-2 col-6 category-item">
+                <div class="category-image">
+                    <a href="bestseller.html"> <img src="./images/Bestseller.jpg" alt="Bestseller"></a>
+                </div>
+                <div class="category-title">Bestseller</div>
+            </div>
+            <div class="col-md-2 col-6 category-item">
+                <div class="category-image">
+                    <a href="drinks.html"><img src="./images/Drinks.jpg" alt="Drinks"></a>
+                </div>
+                <div class="category-title">Drinks</div>
+            </div>
+            <div class="col-md-2 col-6 category-item">
+                <div class="category-image">
+                    <a href="food.html"><img src="./images/Food.jpg" alt="Food"></a>
+                </div>
+                <div class="category-title">Food</div>
+            </div>
+            <div class="col-md-2 col-6 category-item">
+                <div class="category-image">
+                    <a href="merchandise.html"><img src="./images/Merchandise.jpg" alt="Merchandise"></a>
+                </div>
+                <div class="category-title">Merchandise</div>
+            </div>
+            <div class="col-md-2 col-6 category-item">
+                <div class="category-image">
+                    <a href="coffeeathome.html"><img src="./images/CoffeeAtHome.jpg" alt="Coffee At Home"></a>
+                </div>
+                <div class="category-title">Coffee At Home</div>
+
+            </div>
+            <div class="col-md-2 col-6 category-item">
+                <div class="category-image">
+                    <a href="readytoeat.html"><img src="./images/ReadyToEat.jpg" alt="Ready to Eat"></a>
+                </div>
+                <div class="category-title">Ready to Eat</div>
+            </div>
+        </div>
+    </div>
+
+
+ <div class="container mt-5">
+    <h1 class="text-center">Welcome to Our Coffee Shop</h1>
+    <div class="video-container mt-4">
+        <iframe src="./images/Coffee_reels_-_macro_videos(1080p) (online-video-cutter.com).mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="description mt-4">
+        <h2>About Our Coffee</h2>
+        <p>Experience the rich aroma and exquisite taste of our freshly brewed coffee. Our coffee beans are sourced from the finest plantations around the world and are carefully roasted to perfection to bring out the best flavors.</p>
+        <p>At our coffee shop, we take pride in our unique brewing methods. Whether it's a strong, bold espresso to kickstart your day, a creamy latte for a relaxing break, or a smooth cold brew for those hot summer days, we have something to satisfy every coffee lover's palate.</p>
+        <p>We believe in sustainability and ethical sourcing. Our beans are ethically sourced from farmers who practice sustainable farming methods. By supporting us, you are supporting communities and promoting a healthier planet.</p>
+        <p>Our skilled baristas are passionate about coffee and are always ready to craft the perfect cup for you. From classic espresso drinks to innovative seasonal specials, we are dedicated to providing you with an exceptional coffee experience.</p>
+        <p>Come visit us and discover the perfect blend of flavor and aroma that will make your coffee moments truly special. We look forward to serving you!</p>
+    </div>
+</div>
+
+
+ <!-- Daily Coffee Recipes Section -->
+ <section class="recipes-section">
+    <h2>Discover a New Coffee Recipe!</h2>
+    <div class="recipe-card" id="recipeCard">
+        <img id="recipeImage" src="" alt="Recipe Image">
+        <div class="recipe-card-content">
+            <h3 id="recipeTitle">Loading...</h3>
+            <p id="recipeDescription">Find a delicious and unique coffee recipe to try today.</p>
+            <ul id="recipeSteps"></ul>
+        </div>
+    </div>
+    <button id="getRecipeBtn" class="recipe-btn">Show Another Recipe</button>
+</section>
+
+<!-- JavaScript -->
+<script>
+    const recipes = [
+        {
+            title: "Cappuccino Bliss",
+            description: "A creamy, rich cappuccino for coffee lovers. Perfect for a smooth and balanced experience.",
+            steps: [
+                "Brew a strong shot of espresso.",
+                "Steam and froth milk to a creamy texture.",
+                "Pour the espresso into a cup and top with frothed milk.",
+                "Garnish with a sprinkle of cocoa powder or cinnamon."
+            ],
+            image: "./images/Cappuccino Bliss.avif"
+        },
+        {
+            title: "Classic Cold Brew",
+            description: "Cool and refreshing, this cold brew is a must-try summer favorite.",
+            steps: [
+                "Grind coffee beans coarsely.",
+                "Mix ground coffee with cold water in a jar.",
+                "Let it steep in the fridge for 12-24 hours.",
+                "Strain the coffee and serve over ice."
+            ],
+            image: "./images/Classic Cold Brew.jpg"
+        },
+        {
+            title: "Java Chip Frappuccino",
+            description: "A chocolatey coffee drink that's rich and refreshing.",
+            steps: [
+                "Brew a cup of strong coffee or espresso, and let it cool.",
+                "Add ice cubes, cold coffee, milk, chocolate syrup, sugar, and chocolate chips to a blender.",
+                "Blend until smooth and creamy.",
+                "Pour into a glass, top with whipped cream, and garnish with more chocolate chips or syrup."
+            ],
+            image: "./images/Java Chip Frappuccino.jpg"
+        },
+        {
+            title: "Honey Cinnamon Latte",
+            description: "Warm and cozy, this latte is sweetened with honey and spiced with cinnamon.",
+            steps: [
+                "Brew a shot of espresso.",
+                "Stir in a teaspoon of honey and a pinch of cinnamon.",
+                "Steam milk and pour it over the espresso mixture.",
+                "Garnish with a cinnamon stick or a dash of ground cinnamon."
+            ],
+            image: "./images/Honey Cinnamon Latte.png"
+        },
+        {
+            title: "Caffè Americano",
+            description: "A simple and classic coffee drink made with espresso and hot water.",
+            steps: [
+                "Brew a double shot of espresso using an espresso machine.",
+                "Boil water and let it cool slightly to around 185°F (85°C).",
+                "Pour the hot water into a cup and add the espresso.",
+                "Serve hot, optionally with a splash of milk or sugar."
+            ],
+            image: "./images/Caffè Americano.webp"
+        }
+    ];
+
+    const recipeCard = document.getElementById('recipeCard');
+    const recipeTitle = document.getElementById('recipeTitle');
+    const recipeDescription = document.getElementById('recipeDescription');
+    const recipeSteps = document.getElementById('recipeSteps');
+    const recipeImage = document.getElementById('recipeImage');
+
+    function displayRecipe() {
+        const randomIndex = Math.floor(Math.random() * recipes.length);
+        const recipe = recipes[randomIndex];
+
+        recipeTitle.textContent = recipe.title;
+        recipeDescription.textContent = recipe.description;
+        recipeSteps.innerHTML = recipe.steps.map(step => `<li>${step}</li>`).join('');
+        recipeImage.src = recipe.image;
+
+        // Add animation
+        recipeCard.style.opacity = '0';
+        recipeCard.style.transform = 'translateY(50px)';
+        setTimeout(() => {
+            recipeCard.style.opacity = '1';
+            recipeCard.style.transform = 'translateY(0)';
+        }, 200);
+    }
+
+    document.getElementById('getRecipeBtn').addEventListener('click', displayRecipe);
+
+    // Load a random recipe when the page loads
+    window.onload = displayRecipe;
+</script>
+ <!-- Testimonials Section -->
+ <section class="testimonials-section">
+    <div class="container">
+      <h2>What Our Customers Say</h2>
+      <div class="row">
+        <div class="col-md-4 testimonial">
+          <img src="./images/download (1).jpeg" alt="Customer 1">
+          <p>"The best coffee I've ever tasted. Highly recommend!"</p>
+          <h6>- Meet Sinojiya</h6>
+        </div>
+        <div class="col-md-4 testimonial">
+          <img src="./images/download.jpeg" alt="Customer 2">
+          <p>"A perfect start to my mornings. Love the ambiance too."</p>
+          <h6>-Hasti Parsana</h6>
+        </div>
+        <div class="col-md-4 testimonial">
+          <img src="./Screenshot 2024-12-01 at 5.22.43 PM.png" alt="Customer 3">
+          <p>"Their latte is simply divine. A must-try for coffee lovers!"</p>
+          <h6>-Jainam Kothari</h6>
+        </div>
+      </div>
+    </div>
+  </section>
+   
+
+    <!-- JavaScript for Auto-slide -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const carousel = document.getElementById('recommendCarousel');
+            const interval = 5000; // Set auto-slide interval to 5 seconds
+
+            // Auto-slide functionality
+            setInterval(() => {
+                const nextSlide = new bootstrap.Carousel(carousel);
+                nextSlide.next();
+            }, interval);
+        });
+    </script>
+
+
+<footer class="footer bg-dark text-light py-5">
+
+    <div class="container">
+        <div class="row">
+            <!-- Brand and Description -->
+            <div class="col-md-4">
+                <h3 class="text-uppercase">Just <span class="text-warning">Coffee</span></h3>
+                <p>Justcoffee is an Elementor template kit for Coffee websites. It's very easy to use and powered by the Elementor page builder.</p>
+                
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/YourPageName" target="_blank" class="text-light me-3">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/YourUsername" target="_blank" class="text-light me-3">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/YourUsername" target="_blank" class="text-light">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                   
+                    
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-md-4">
+                <h5>Contact Info</h5>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-heart"></i> Justshop Store</li>
+                    <li><i class="fas fa-phone"></i> (555)-456-7890</li>
+                    <li><i class="fas fa-envelope"></i> e-mail@example.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 011, 4th Street, City, Country</li>
+                </ul>
+            </div>
+
+            <!-- Links -->
+            <div class="col-md-2">
+                <h5>Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="extraa.html" class="text-light">Home</a></li>
+                    <li><a href="about.html" class="text-light">About</a></li>
+                    <li><a href="services.html" class="text-light">Our Services</a></li>
+                    <li><a href="contactus.html" class="text-light">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Opening Hours -->
+            <div class="col-md-2">
+                <h5>Opening Hours</h5>
+                <ul class="list-unstyled">
+                    <li>Monday - Friday: 8AM - 8PM</li>
+                    <li>Saturday: 9AM - 4PM</li>
+                    <li>Sunday: Closed</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <p class="mb-0">JustShoppe WordPress Theme © 2019. All Rights Reserved.</p>
+            <p>Developed by Bolvo.com</p>
+        </div>
+    </div>
+</footer>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

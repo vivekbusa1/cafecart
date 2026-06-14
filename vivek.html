@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barista Recommends</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"> <!-- Bootstrap Icons -->
+    <style>
+        .recommend-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .recommend-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .recommend-card img {
+            max-height: 150px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        .price {
+            font-weight: bold;
+            color: #28a745;
+        }
+        @media (max-width: 768px) {
+            .recommend-card img {
+                max-height: 100px;
+            }
+        }
+
+        /* Custom styles for arrows */
+        .carousel-control-prev, .carousel-control-next {
+            z-index: 1; /* Ensure the arrows are above other content */
+        }
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            font-size: 40px; /* Increase the size of the arrows */
+            color: #000; /* Set the arrow color */
+            background-color: transparent; /* Remove default background color */
+            border: none; /* Remove border */
+        }
+
+        .carousel-control-prev-icon::before, .carousel-control-next-icon::before {
+            font-family: 'Bootstrap Icons', sans-serif; /* Use the Bootstrap icons */
+        }
+    </style>
+</head>
+<body>
+    <div class="container my-5">
+        <div class="recommend-section">
+            <h3 class="mb-4 text-center">Barista Recommends</h3>
+            <div id="recommendCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="row row-cols-1 row-cols-md-3 g-4">
+                            <div class="col">
+                                <div class="recommend-card text-center p-3 shadow-sm">
+                                    <img src="./images/cuppucino2.jpeg" class="img-fluid mb-3" alt="Cappuccino">
+                                    <h5>Cappuccino</h5>
+                                    <p>SHORT (237 ml, 120 kcal)</p>
+                                    <div class="price">₹283.50</div>
+                                    <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="recommend-card text-center p-3 shadow-sm">
+                                    <img src="./images/signature hot.webp" class="img-fluid mb-3" alt="Signature Hot Chocolate">
+                                    <h5>Signature Hot Chocolate</h5>
+                                    <p>SHORT (284 kcal)</p>
+                                    <div class="price">₹309.75</div>
+                                    <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="recommend-card text-center p-3 shadow-sm">
+                                    <img src="./images/vanilla.webp" class="img-fluid mb-3" alt="Vanilla Milkshake">
+                                    <h5>Vanilla Milkshake</h5>
+                                    <p>TALL (531 kcal)</p>
+                                    <div class="price">₹378.00</div>
+                                    <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="row row-cols-1 row-cols-md-3 g-4">
+                            <div class="col">
+                                <div class="recommend-card text-center p-3 shadow-sm">
+                                    <img src="./images/cold brew.webp" class="img-fluid mb-3" alt="Espresso">
+                                    <h5>Espresso</h5>
+                                    <p>SINGLE (80 ml, 50 kcal)</p>
+                                    <div class="price">₹150.00</div>
+                                    <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="recommend-card text-center p-3 shadow-sm">
+                                    <img src="./images/l1.jpeg" class="img-fluid mb-3" alt="Latte">
+                                    <h5>Latte</h5>
+                                    <p>SHORT (150 kcal)</p>
+                                    <div class="price">₹299.00</div>
+                                    <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="recommend-card text-center p-3 shadow-sm">
+                                    <img src="./images/mocha.webp" class="img-fluid mb-3" alt="Mocha">
+                                    <h5>Mocha</h5>
+                                    <p>SHORT (300 kcal)</p>
+                                    <div class="price">₹350.00</div>
+                                    <button class="btn btn-success btn-sm mt-2">Add Item</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carousel controls with custom arrows -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#recommendCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"><i class="bi bi-chevron-left"></i></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#recommendCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

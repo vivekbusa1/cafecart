@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup Booking Form</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fcf8f5;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      background-color: #6f4e37;
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #4b2e20;
+    }
+
+    /* Popup Modal */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .popup-content h2 {
+      font-size: 1.8rem;
+      color: #6f4e37;
+      margin-bottom: 20px;
+    }
+
+    .popup-content form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: left;
+    }
+
+    .popup-content label {
+      font-size: 1.1rem; /* Larger label font size for readability */
+      color: #333;
+      font-weight: 500;
+      margin-bottom: 5px; /* Proper spacing below the label */
+    }
+
+    .popup-content input,
+    .popup-content select,
+    .popup-content textarea {
+      width: 95%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .popup-content button {
+      padding: 12px;
+      background-color: #6f4e37;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .popup-content button:hover {
+      background-color: #4b2e20;
+    }
+
+    .close-popup {
+      background: transparent;
+      border: none;
+      font-size: 1.2rem;
+      color: #6f4e37;
+      cursor: pointer;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .close-popup:hover {
+      color: #4b2e20;
+    }
+  </style>
+</head>
+<body>
+ 
+
+  <!-- Popup Modal -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-content">
+      <button class="close-popup" id="closePopup">&times;</button>
+      <h2>Book Your Experience</h2>
+      <form action="#" method="POST">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="email">Your Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="service">Select Service</label>
+        <select id="service" name="service" required>
+          <option value="">-- Choose a Service --</option>
+          <option value="workshop">Brewing Workshop</option>
+          <option value="subscription">Coffee Subscription</option>
+          <option value="event">Event Coffee Bar</option>
+          <option value="pairing">Coffee Pairings</option>
+        </select>
+
+        <label for="date">Preferred Date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="message">Additional Information (Optional)</label>
+        <textarea id="message" name="message" rows="4" placeholder="Let us know your preferences"></textarea>
+
+        <button type="submit">Submit Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Get elements
+    const bookNowBtn = document.getElementById('bookNowBtn');
+    const popupOverlay = document.getElementById('popupOverlay');
+    const closePopup = document.getElementById('closePopup');
+
+    // Open popup
+    bookNowBtn.addEventListener('click', () => {
+      popupOverlay.style.display = 'flex';
+    });
+
+    // Close popup
+    closePopup.addEventListener('click', () => {
+      popupOverlay.style.display = 'none';
+    });
+
+    // Close popup when clicking outside the modal
+    popupOverlay.addEventListener('click', (e) => {
+      if (e.target === popupOverlay) {
+        popupOverlay.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Coffee Bliss</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f8f1e9;
+      color: #3d2e25;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #ffe4c4, #f8f9fa);
+    }
+/* Logo Styling */
+.logo {
+      height: 50px;
+      width: auto;
+    }
+
+    .nav-item {
+      margin-right: 15px;
+      /* Adds space between each nav item */
+    }
+
+    .nav-item:last-child {
+      margin-right: 0;
+      /* Prevent extra space after the last nav item */
+    }
+
+
+    /* Navbar Customization */
+    .navbar {
+      background-color: white;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      /* Shadow effect */
+
+    }
+
+    .search-container {
+      position: relative;
+      width: 250px;
+    }
+
+    /* Search bar styling */
+    .search-bar {
+      width: 100%;
+      padding: 8px 35px;
+      /* Leave space for the icon */
+      font-size: 10px;
+      border-radius: 4px;
+      border: 1px solid #ced4da;
+    }
+
+
+
+    /* Search icon inside the input */
+    .search-container i {
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: #aaa;
+    }
+
+    .search-bar:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+
+
+    .form-control {
+      font-size: 10px;
+      color: #aaa;
+      padding-left: 30px;
+    }
+
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .logo {
+        height: 50px;
+        width: 55px;
+      }
+
+      .search-container {
+        width: 180px;
+      }
+
+      .navbar-nav {
+        text-align: center;
+      }
+
+      .search-container {
+        margin-top: 10px;
+      }
+    }
+    
+    .about-section, .team-section, .history-section, .values-section, .testimonials-section, .gallery-section,
+        .awards-section, .cta-section {
+            padding: 60px 0;
+        }
+
+        .about-header, .section-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .about-header h1, .section-header h2 {
+            font-size: 36px;
+            color: #333;
+        }
+
+        .about-header p, .section-header p {
+            font-size: 18px;
+            color: #777;
+        }
+
+        .about-content, .history-content, .testimonials-content, .gallery-content, .awards-content,
+        .cta-content {
+            text-align: center;
+        }
+        .values-content{
+          margin-left: 100px;
+        }
+        .about-content img, .history-content img, .gallery-content img, .awards-content img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .team-member {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .team-member img {
+            border-radius: 50%;
+            max-width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .team-member h5 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .team-member p {
+            font-size: 16px;
+            color: #777;
+        }
+
+        .testimonial {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .testimonial img {
+            border-radius: 50%;
+            max-width: 100px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .testimonial h5 {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .cta-button {
+            background-color: #ff7f50;
+            color: #fff;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .cta-button:hover {
+            background-color: #ff6347;
+        }
+
+        .video-section {
+            background-color: #222;
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .video-section iframe {
+            width: 80%;
+            height: 450px;
+            border: none;
+        }
+
+        .awards-section .award {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .award img {
+            max-width: 150px;
+            margin-bottom: 10px;
+        }
+
+        .award h5 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .award p {
+            font-size: 16px;
+            color: #777;
+        }
+
+        .footer {
+    background: url('./images/footer.jpg') no-repeat center center/cover;
+    color: #ffffff;
+    position:relative;
+    z-index: 1;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Add a dark overlay for text readability */
+    z-index: -1;
+}
+
+.footer h3 span {
+    color: #ffc107;
+}
+
+.footer .social-icons a {
+    font-size: 1.5rem;
+}
+
+.footer ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer ul li i {
+    margin-right: 8px;
+    color: #ffc107;
+}
+
+.footer a {
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+    color: #ffc107;
+}
+
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container">
+        <a class="navbar-brand" href="#"><img src="./images/cafecart1logo.png" alt="logo" class="logo"></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="./extraa.html">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="menuDropdown" role="button"
+                        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        Menu
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="menuDropdown">
+                        <a class="dropdown-item" href="beverages.html">Beverages</a>
+                        <a class="dropdown-item" href="pastries.html">Pastries</a>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="services.html">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contactus.html">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#"><i class="fa-solid fa-cart-shopping"></i></a>
+                </li>
+            </ul>
+            <!-- Search Form (aligned in navbar) -->
+            <div class="search-container ml-3">
+                <i class="fa fa-search ml-0"></i> <!-- Search icon -->
+                <input class="search-bar" type="text" placeholder="Looking for something specific?">
+            </div>
+        </div>
+    </div>
+</nav>
+  
+<div class="about-section">
+  <div class="container">
+      <div class="about-header">
+          <h1>About Us</h1>
+          <p>Discover the story behind Coffee Haven and meet the team that makes it all possible.</p>
+      </div>
+      <div class="about-content">
+          <img src="https://images.pexels.com/photos/324028/pexels-photo-324028.jpeg?cs=srgb&dl=pexels-chevanon-324028.jpg&fm=jpg" alt="Coffee Shop">
+          <p>Coffee Haven was founded in 2020 with a passion for bringing people together over great coffee. Our mission is to provide a welcoming space where everyone can enjoy a cup of expertly crafted coffee. We believe in sourcing the finest beans, supporting sustainable practices, and delivering an exceptional experience to each of our customers.</p>
+      </div>
+  </div>
+</div>
+<div class="history-section" id="history-section">
+  <div class="container">
+      <div class="section-header">
+          <h2>Our History</h2>
+          <p>A journey of passion and dedication in every cup of coffee.</p>
+      </div>
+      <div class="history-content">
+          <img src="https://www.shutterstock.com/image-photo/coffee-beans-world-map-compass-600nw-1887348931.jpg" alt="Our History">
+          <p>From our humble beginnings as a small coffee cart, Coffee Haven has grown into a beloved community hub. Our founders, Jane and John, started with a simple goal: to share their love of coffee with the world. Over the years, we've expanded our offerings and our space, but our commitment to quality and community remains the same.</p>
+      </div>
+  </div>
+</div>
+
+
+<div class="gallery-section">
+  <div class="container">
+      <div class="section-header">
+          <h2>Our Coffee Gallery</h2>
+          <p>Take a look at our latest creations and the cozy ambiance of Coffee Haven.</p>
+      </div>
+      <div class="gallery-content row">
+          <div class="col-md-4">
+              <img src="https://www.coffee-gallery.com/cdn/shop/files/a-store-with-shelves-of-items.jpg?v=1679177683&width=600" alt="Coffee 1">
+          </div>
+          <div class="col-md-4">
+              <img src="./images/cafecart1logo.png" alt="Coffee 2">
+          </div>
+          <div class="col-md-4">
+              <img src="https://i0.wp.com/www.dailydreamdecor.com/wp-content/uploads/2016/05/Starbucks-Fukuoka-.jpg?resize=800%2C636&ssl=1" alt="Coffee 3">
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="awards-section">
+  <div class="container">
+      <div class="section-header">
+          <h2>Our Achievements</h2>
+          <p>Recognized for excellence in coffee making and customer service.</p>
+      </div>
+      <div class="row">
+          <div class="col-md-4 award">
+              <img src="data:image/jpeg;base64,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" alt="Award">
+              <h5>Best Coffee Shop</h5>
+              <p>Awarded by Local Business Bureau in 2023</p>
+          </div>
+          <div class="col-md-4 award">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHGLOrNPwCowmnTzbZbO5Ipa2GqF1GqOcBIw8-Z4u3X7qVcQ1SXAsWeKu5F5CMeOzo-HY&usqp=CAU" alt="Award">
+              <h5>Top Barista of the Year</h5>
+              <p>Awarded to Jane Doe in 2023</p>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="video-section" style="margin-bottom: 30px;">
+  <div class="container">
+      <h2>Watch Our Story</h2>
+      <iframe src="./images/Our_Story__Barista___Co___Coffee_Doing_It_Right(1080p).mp4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+
+<footer class="footer bg-dark text-light py-5">
+
+    <div class="container">
+        <div class="row">
+            <!-- Brand and Description -->
+            <div class="col-md-4">
+                <h3 class="text-uppercase">Just <span class="text-warning">Coffee</span></h3>
+                <p>Justcoffee is an Elementor template kit for Coffee websites. It's very easy to use and powered by the Elementor page builder.</p>
+                
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/YourPageName" target="_blank" class="text-light me-3">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="https://twitter.com/YourUsername" target="_blank" class="text-light me-3">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/YourUsername" target="_blank" class="text-light">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                   
+                    
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="col-md-4">
+                <h5>Contact Info</h5>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-heart"></i> Justshop Store</li>
+                    <li><i class="fas fa-phone"></i> (555)-456-7890</li>
+                    <li><i class="fas fa-envelope"></i> e-mail@example.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> 011, 4th Street, City, Country</li>
+                </ul>
+            </div>
+
+            <!-- Links -->
+            <div class="col-md-2">
+                <h5>Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="extraa.html" class="text-light">Home</a></li>
+                    <li><a href="about.html" class="text-light">About</a></li>
+                    <li><a href="services.html" class="text-light">Our Services</a></li>
+                    <li><a href="contactus.html" class="text-light">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Opening Hours -->
+            <div class="col-md-2">
+                <h5>Opening Hours</h5>
+                <ul class="list-unstyled">
+                    <li>Monday - Friday: 8AM - 8PM</li>
+                    <li>Saturday: 9AM - 4PM</li>
+                    <li>Sunday: Closed</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <p class="mb-0">JustShoppe WordPress Theme © 2019. All Rights Reserved.</p>
+            <p>Developed by Bolvo.com</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

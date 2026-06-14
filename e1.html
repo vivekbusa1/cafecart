@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toffee Nut Crunch Latte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* General Reset */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Product Card */
+        .product-card {
+            max-width: 584px;
+            height: 475.81;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Add smooth transition */
+        }
+
+        /* Hover Effect for Card */
+        .product-card:hover {
+            transform: translateY(-10px); /* Moves the card upward slightly */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Increases shadow intensity */
+        }
+
+        /* Product Image */
+        .product-card img {
+            width: 584px; /* Fixed width */
+            height: 451px; /* Fixed height */
+            object-fit: fill; /* Ensures proper scaling */
+            display: block;
+            margin: 0 auto; /* Center-align the image */
+            transition: transform 0.3s ease; /* Add smooth transition for hover */
+        }
+
+        /* Hover Effect for Image */
+        .product-card img:hover {
+            transform: scale(1.05); /* Slightly zooms in the image */
+        }
+
+        /* Card Body */
+        .product-body {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-subtitle {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+
+        /* Nutritional Icons */
+        .product-info {
+            display: flex;
+            justify-content: start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .product-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            transition: color 0.3s ease; /* Add smooth transition for text hover effect */
+        }
+
+        /* Hover Effect for Nutritional Info */
+        .product-info span:hover {
+            color: #000; /* Changes the text color to black */
+        }
+
+        .product-info img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #000;
+            text-align: start;
+        }
+
+        /* Hover Effect for Price */
+        .product-price:hover {
+            color: #007bff; /* Changes the price color to blue */
+            cursor: pointer; /* Adds a pointer cursor */
+        }
+    </style>
+</head>
+<body>
+    <div class="product-card">
+        <!-- Product Image -->
+        <img src="./images/Bestseller.jpg" alt="Toffee Nut Crunch Latte">
+
+        <!-- Product Body -->
+        <div class="product-body">
+            <h2 class="product-title">Toffee Nut Crunch Latte</h2>
+            <p class="product-subtitle">SHORT (225 Kcal)</p>
+
+            <!-- Nutritional Info -->
+            <div class="product-info">
+                <span><img src="./images/Milk.png" alt="Milk Icon"> MILK</span>
+                <span><img src="./images/Wheat.png" alt="Wheat Icon"> WHEAT</span>
+                <span><img src="./images/Oat.png" alt="Oat Icon"> OAT</span>
+            </div>
+
+            <!-- Description -->
+            <p class="product-description">
+                Delight your senses with our Toffee Nut Crunch Latte. A perfect combination of steamed milk, 
+                our signature espresso, heartwarming flavors of buttery toffee and the warmth of toasted nuts. 
+                Topped with whipped toffee nut topping and graham crackers.
+            </p>
+
+            <!-- Price -->
+            <div class="product-price">₹ 430.50</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
